@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
 });
 
 const HIGHLIGHTS = [
-  "Windows x64 NSIS installer & portable executable rebuilt on commit a510489 with SPARK branding across AccountLogin, LanguageWheel, UpdateRequiredScreen, notifications, browser PiP, MCP & Moonlight pages.",
+  "Windows x64 NSIS installer & portable executable rebuilt on commit 362f901 bundling the compiled Screen Dive runtime (vendor/screen-dive/), Settings topTabs grid/drag-region fixes, and SPARK branding across login, notifications, browser PiP, MCP & Moonlight pages.",
   "Merged standalone Screen Dive companion app & C# native engine (screendive-native.exe) into screen-dive/ with strictly isolated user-only bridge.",
   "Fixed Windows EPERM atomic SQLite swap issue in src/backend/backup/backup-restore.ts (backup.test.ts 5/5 passing).",
   "First verified iOS / iPadOS / watchOS Simulator build produced on macos-26 (Xcode 26) with watchOS 26 compiler guard.",

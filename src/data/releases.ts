@@ -28,7 +28,7 @@ export const LATEST_RELEASE = {
   checksumsUrl:
     "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SHA256SUMS-windows.txt",
   verifiedCount: 28,
-  latestCommit: "a510489",
+  latestCommit: "362f901",
 } as const;
 
 export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
@@ -38,13 +38,13 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     platform: "Windows 10/11",
     architecture: "x64",
     fileName: "SPARK-Setup-x64.exe",
-    sizeBytes: 279564009,
-    sha256: "d65ecc2dea25dd1fb6a61d818b7783ee09d95cc6b83a63e0869e5e24114141b9",
+    sizeBytes: 279942040,
+    sha256: "ec2ae976423409842f3472b8ed561801b0a00484fc3bd3b8bffe5f92507600da",
     signingStatus: "Unsigned NSIS installer",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Setup-x64.exe",
-    buildRef: "commit a510489 · run 51899015717",
-    notes: "Includes Screen Dive integration and updated SPARK branding across login, notifications, and browser UI.",
+    buildRef: "commit 362f901 · run 51907300762",
+    notes: "Bundles Screen Dive runtime (vendor/screen-dive) + Settings/drag-region fixes + SPARK branding.",
   },
   {
     id: "win-portable-x64",
@@ -52,12 +52,12 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     platform: "Windows 10/11",
     architecture: "x64",
     fileName: "SPARK-Portable-x64.exe",
-    sizeBytes: 253794271,
-    sha256: "93ccc57532b9c02d61b30555d497ae53860b7612ab9edccd85ac4f6b0457efad",
+    sizeBytes: 254050293,
+    sha256: "d247e405ac3f9f85c8c85e5e4970b7cb25809e8802217d3ab12032f99549c858",
     signingStatus: "Unsigned portable executable",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Portable-x64.exe",
-    buildRef: "commit a510489 · run 51899015717",
+    buildRef: "commit 362f901 · run 51907300762",
   },
   {
     id: "mac-x64-dmg",

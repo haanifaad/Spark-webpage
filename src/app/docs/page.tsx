@@ -72,8 +72,8 @@ export default function DocsPage() {
             </p>
             <pre className="mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#07070a] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
               {`Get-FileHash .\\SPARK-Setup-x64.exe -Algorithm SHA256
-# Expected (v2.0.0, commit a510489):
-# d65ecc2dea25dd1fb6a61d818b7783ee09d95cc6b83a63e0869e5e24114141b9`}
+# Expected (v2.0.0, commit 362f901):
+# ec2ae976423409842f3472b8ed561801b0a00484fc3bd3b8bffe5f92507600da`}
             </pre>
             <p className="mt-3 text-xs text-[#6e6e7a]">
               Binaries are currently unsigned; Windows SmartScreen may prompt
