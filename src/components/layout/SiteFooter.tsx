@@ -83,7 +83,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {PRODUCT.organization} · {PRODUCT.developer}
           </p>
           <p className="font-mono">
-            Task 01 Foundation · Verified data sourced from {PRODUCT.releaseTag}
+            Verified release data synced from {PRODUCT.releaseTag} ({PRODUCT.organization})
           </p>
         </div>
       </Container>

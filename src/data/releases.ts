@@ -1,7 +1,14 @@
 import type { FeatureStatus } from "./site";
 
+export type ArtifactCategory =
+  | "desktop"
+  | "mobile"
+  | "extensions"
+  | "self-hosted";
+
 export interface ReleaseArtifact {
   id: string;
+  category: ArtifactCategory;
   platform: string;
   architecture: string;
   fileName: string;
@@ -10,6 +17,7 @@ export interface ReleaseArtifact {
   signingStatus: string;
   status: FeatureStatus;
   url: string;
+  buildRef: string;
   notes?: string;
 }
 
@@ -18,47 +26,42 @@ export const LATEST_RELEASE = {
   title: "SPARK 2.0 — Multi-Platform Release",
   releaseUrl: "https://github.com/haanifaad/Spark2.0/releases/tag/v2.0.0",
   checksumsUrl:
-    "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SHA256SUMS.txt",
+    "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SHA256SUMS-windows.txt",
   verifiedCount: 28,
+  latestCommit: "a510489",
 } as const;
 
 export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
   {
     id: "win-setup-x64",
+    category: "desktop",
     platform: "Windows 10/11",
     architecture: "x64",
     fileName: "SPARK-Setup-x64.exe",
-    sizeBytes: 279563428,
-    sha256: "e1da12122e7903b17706d68e0ee2cd241d443b757614c1dae41f07ef124921e1",
+    sizeBytes: 279564009,
+    sha256: "d65ecc2dea25dd1fb6a61d818b7783ee09d95cc6b83a63e0869e5e24114141b9",
     signingStatus: "Unsigned NSIS installer",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Setup-x64.exe",
+    buildRef: "commit a510489 · run 51899015717",
+    notes: "Includes Screen Dive integration and updated SPARK branding across login, notifications, and browser UI.",
   },
   {
     id: "win-portable-x64",
+    category: "desktop",
     platform: "Windows 10/11",
     architecture: "x64",
     fileName: "SPARK-Portable-x64.exe",
-    sizeBytes: 253767901,
-    sha256: "e7012d1330cc755e56daabc59fb829d6dddb1d6a160128dc204dbdbbaf7a55ab",
+    sizeBytes: 253794271,
+    sha256: "93ccc57532b9c02d61b30555d497ae53860b7612ab9edccd85ac4f6b0457efad",
     signingStatus: "Unsigned portable executable",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Portable-x64.exe",
-  },
-  {
-    id: "mac-arm64-dmg",
-    platform: "macOS 13+ (Apple Silicon)",
-    architecture: "arm64",
-    fileName: "SPARK-macOS-arm64.dmg",
-    sizeBytes: 315515915,
-    sha256: "b59b67b24eb849687c8d70f28066ff513c276719ee6c0aaf04f8f3660da26191",
-    signingStatus: "Unsigned / un-notarized",
-    status: "experimental",
-    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-macOS-arm64.dmg",
-    notes: "Built from commit 6039f4a; macOS quarantine removal may be needed.",
+    buildRef: "commit a510489 · run 51899015717",
   },
   {
     id: "mac-x64-dmg",
+    category: "desktop",
     platform: "macOS 13+ (Intel)",
     architecture: "x64",
     fileName: "SPARK-macOS-x64.dmg",
@@ -67,9 +70,51 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     signingStatus: "Unsigned / un-notarized",
     status: "experimental",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-macOS-x64.dmg",
+    buildRef: "commit 99d23e1 · run 51888994567",
+  },
+  {
+    id: "mac-x64-zip",
+    category: "desktop",
+    platform: "macOS 13+ (Intel)",
+    architecture: "x64",
+    fileName: "SPARK-macOS-x64.zip",
+    sizeBytes: 314948282,
+    sha256: "8e6aef8f94756805bcbad1f7d78753cc7991445e3f1bc7334822d67f3209e947",
+    signingStatus: "Unsigned / un-notarized",
+    status: "experimental",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-macOS-x64.zip",
+    buildRef: "commit 99d23e1 · run 51888994567",
+  },
+  {
+    id: "mac-arm64-dmg",
+    category: "desktop",
+    platform: "macOS 13+ (Apple Silicon)",
+    architecture: "arm64",
+    fileName: "SPARK-macOS-arm64.dmg",
+    sizeBytes: 315515915,
+    sha256: "b59b67b24eb849687c8d70f28066ff513c276719ee6c0aaf04f8f3660da26191",
+    signingStatus: "Unsigned / un-notarized",
+    status: "experimental",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-macOS-arm64.dmg",
+    buildRef: "commit 6039f4a · run 51274233523",
+    notes: "Run `xattr -dr com.apple.quarantine /Applications/SPARK.app` if Gatekeeper blocks first launch.",
+  },
+  {
+    id: "mac-arm64-zip",
+    category: "desktop",
+    platform: "macOS 13+ (Apple Silicon)",
+    architecture: "arm64",
+    fileName: "SPARK-macOS-arm64.zip",
+    sizeBytes: 305765227,
+    sha256: "feea9cda7b7387079763e2b4daa0bec7b5ad9e7118aaa9cff161f17c0ec51e21",
+    signingStatus: "Unsigned / un-notarized",
+    status: "experimental",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-macOS-arm64.zip",
+    buildRef: "commit 6039f4a · run 51274233523",
   },
   {
     id: "linux-x64-appimage",
+    category: "desktop",
     platform: "Linux",
     architecture: "x64",
     fileName: "SPARK-Linux-x64.AppImage",
@@ -78,9 +123,11 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     signingStatus: "Unsigned AppImage (fuse3)",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Linux-x64.AppImage",
+    buildRef: "commit 99d23e1 · run 51888994567",
   },
   {
     id: "linux-arm64-appimage",
+    category: "desktop",
     platform: "Linux",
     architecture: "arm64",
     fileName: "SPARK-Linux-arm64.AppImage",
@@ -89,9 +136,11 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     signingStatus: "Unsigned AppImage (no Remote Desktop runtime)",
     status: "experimental",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Linux-arm64.AppImage",
+    buildRef: "commit 99d23e1 · run 51888994567",
   },
   {
     id: "android-apk",
+    category: "mobile",
     platform: "Android",
     architecture: "universal",
     fileName: "SPARK-Android-testing.apk",
@@ -100,9 +149,24 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     signingStatus: "Testing build (no production keystore)",
     status: "experimental",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Android-testing.apk",
+    buildRef: "commit 6039f4a · run 51274233523",
+  },
+  {
+    id: "android-aab",
+    category: "mobile",
+    platform: "Android",
+    architecture: "universal",
+    fileName: "SPARK-Android-testing.aab",
+    sizeBytes: 272251433,
+    sha256: "580e1e3bb82379464c44a69706a367ecc1d20e69a34d19f131f2d7435cb759b4",
+    signingStatus: "Testing bundle (no production keystore)",
+    status: "experimental",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Android-testing.aab",
+    buildRef: "commit 6039f4a · run 51274233523",
   },
   {
     id: "wearos-apk",
+    category: "mobile",
     platform: "Wear OS",
     architecture: "universal",
     fileName: "SPARK-WearOS-testing.apk",
@@ -111,31 +175,50 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     signingStatus: "Testing build (no production keystore)",
     status: "experimental",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-WearOS-testing.apk",
+    buildRef: "commit 6039f4a · run 51274233523",
+  },
+  {
+    id: "wearos-aab",
+    category: "mobile",
+    platform: "Wear OS",
+    architecture: "universal",
+    fileName: "SPARK-WearOS-testing.aab",
+    sizeBytes: 5850600,
+    sha256: "787d0d8116416508bfada81754cf52bf5789352153cd6804de6b05df7414edc4",
+    signingStatus: "Testing bundle (no production keystore)",
+    status: "experimental",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-WearOS-testing.aab",
+    buildRef: "commit 6039f4a · run 51274233523",
   },
   {
     id: "ios-simulator",
+    category: "mobile",
     platform: "iOS / iPadOS / watchOS",
     architecture: "simulator",
     fileName: "SPARK-iOS-Simulator-unsigned.zip",
     sizeBytes: 137467752,
     sha256: "90d98832c0d10a616dbedd9d75393d2202c2478baa110495d9252a9598402746",
-    signingStatus: "Unsigned Simulator bundle (requires Apple certs for .ipa)",
+    signingStatus: "Unsigned Simulator bundle (Xcode 26; requires Apple certs for .ipa)",
     status: "experimental",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-iOS-Simulator-unsigned.zip",
+    buildRef: "commit 99d23e1 · run 51888994567",
   },
   {
     id: "chrome-ext",
+    category: "extensions",
     platform: "Chrome Extension (MV3)",
     architecture: "browser",
     fileName: "SPARK-Chrome-Extension.zip",
     sizeBytes: 12103823,
     sha256: "dda6473b2e771444545ed73ae821db03d93eb4190c22dfe7410c4707e57818c4",
-    signingStatus: "Unpacked zip archive",
+    signingStatus: "Unpacked MV3 zip archive",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Chrome-Extension.zip",
+    buildRef: "commit 99d23e1 · run 51888994567",
   },
   {
     id: "obsidian-plugin",
+    category: "extensions",
     platform: "Obsidian Plugin",
     architecture: "js",
     fileName: "SPARK-Obsidian-Plugin.zip",
@@ -144,21 +227,86 @@ export const VERIFIED_ARTIFACTS: ReleaseArtifact[] = [
     signingStatus: "Community plugin zip",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Obsidian-Plugin.zip",
+    buildRef: "commit 99d23e1 · run 51888994567",
   },
   {
     id: "docker-linux-x64",
+    category: "self-hosted",
     platform: "Self-Hosted Docker",
     architecture: "linux/amd64",
     fileName: "SPARK-Docker-linux-x64.tar.gz",
     sizeBytes: 702998079,
     sha256: "38e7185c67c8802d1aa3c7f04280f39fbbf65d4b04e8685c0186e435cbbba524",
-    signingStatus: "Docker image archive + compose file",
+    signingStatus: "Docker image archive",
     status: "available",
     url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Docker-linux-x64.tar.gz",
+    buildRef: "commit 99d23e1 · run 51888994567",
+  },
+  {
+    id: "docker-compose",
+    category: "self-hosted",
+    platform: "Docker Compose Config",
+    architecture: "yaml",
+    fileName: "SPARK-docker-compose.yaml",
+    sizeBytes: 285,
+    sha256: "ee9a5ce9e647e141b6332bb8f232a2cc221cfb7a1553eb0ed640894bc843a0a1",
+    signingStatus: "Compose configuration file",
+    status: "available",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-docker-compose.yaml",
+    buildRef: "commit 99d23e1 · run 51888994567",
+  },
+  {
+    id: "web-bundle",
+    category: "self-hosted",
+    platform: "Web App Bundle",
+    architecture: "static",
+    fileName: "SPARK-Web-Bundle.tar.gz",
+    sizeBytes: 26907066,
+    sha256: "e667296bd395b0b0ccc0e7c2d0a9e2cddfed181d87bac9db73d83cff03c5d425",
+    signingStatus: "Static deployment bundle",
+    status: "available",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Web-Bundle.tar.gz",
+    buildRef: "commit 99d23e1 · run 51888994567",
+  },
+  {
+    id: "landing-bundle",
+    category: "self-hosted",
+    platform: "Landing Site Bundle",
+    architecture: "static",
+    fileName: "SPARK-Landing-Bundle.tar.gz",
+    sizeBytes: 236828727,
+    sha256: "2ddec0891196ab3502d1cf3f2a8b62ae1714eb45c0567d0da7c0b6a63b490919",
+    signingStatus: "Static deployment bundle",
+    status: "available",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Landing-Bundle.tar.gz",
+    buildRef: "commit 99d23e1 · run 51888994567",
+  },
+  {
+    id: "status-bundle",
+    category: "self-hosted",
+    platform: "Status App Bundle",
+    architecture: "static",
+    fileName: "SPARK-Status-Bundle.tar.gz",
+    sizeBytes: 600902,
+    sha256: "809851e2d8aa8c5fbad7cbcd3e0e06e606dcf5bc2af7631128d1ca042f771317",
+    signingStatus: "Static deployment bundle",
+    status: "available",
+    url: "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SPARK-Status-Bundle.tar.gz",
+    buildRef: "commit 99d23e1 · run 51888994567",
   },
 ];
 
+export const CATEGORY_LABELS: Record<ArtifactCategory, string> = {
+  desktop: "Desktop Installers",
+  mobile: "Mobile & Wearables",
+  extensions: "Browser & Plugins",
+  "self-hosted": "Web & Self-Hosted Docker",
+};
+
 export function formatBytes(bytes: number): string {
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
   const mb = bytes / (1024 * 1024);
   return `${mb.toFixed(1)} MB`;
 }

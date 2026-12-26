@@ -54,7 +54,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#0e0e13]/80 px-3.5 py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#ff5a1f] spark-pulse-dot" />
               <span className="font-mono text-[11px] tracking-[0.14em] text-[#a1a1ad] uppercase">
-                {PRODUCT.version} · {PRODUCT.organization} · Task 01 Foundation
+                {PRODUCT.version} · {PRODUCT.releaseTag} Live · {PRODUCT.organization}
               </span>
             </div>
 
@@ -97,7 +97,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#ff5a1f] px-6 py-3 text-sm font-medium text-white shadow-[0_0_32px_rgba(255,90,31,0.38)] transition-colors hover:bg-[#ff7a38]"
                 >
                   <Download className="h-4 w-4" />
-                  View {PRODUCT.releaseTag} Downloads
+                  Download {PRODUCT.releaseTag}
                 </Link>
               </MagneticButton>
               <Link
@@ -162,11 +162,51 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section className="py-8">
+        <Container>
+          <Reveal>
+            <SpotlightCard className="p-8 sm:p-10">
+              <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+                <div className="flex items-start gap-4">
+                  <Image
+                    src="/brand/screen-dive-logo.png"
+                    alt="Screen Dive"
+                    width={52}
+                    height={52}
+                    className="h-13 w-13 rounded-xl border border-white/10 bg-[#0d0d12] object-contain p-1.5"
+                  />
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h2 className="text-xl font-semibold text-[#f5f5f7]">
+                        Screen Dive Visual Interaction
+                      </h2>
+                      <StatusBadge status="in-development" />
+                    </div>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a1a1ad]">
+                      A strictly user-only visual desktop companion integrated into SPARK 2.0
+                      with live screen overlay, OCR, annotations, native Windows engine
+                      (`screendive-native.exe`), and explicit permission isolation.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/capabilities"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-sm text-[#f5f5f7] transition-colors hover:border-[#ff5a1f]/50"
+                >
+                  Inspect Capabilities
+                  <ArrowRight className="h-4 w-4 text-[#ff7a38]" />
+                </Link>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </Container>
+      </section>
+
       <section className="py-12">
         <Container>
           <Reveal>
             <p className="font-mono text-xs tracking-[0.18em] text-[#ff7a38] uppercase">
-              Site Routing Architecture (10 / 10 Routes Scaffolded)
+              Explore the Ecosystem
             </p>
           </Reveal>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
