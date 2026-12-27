@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MagneticButton, SPARK_EASE } from "@/components/motion/MotionPrimitives";
+import { SiteSearch } from "@/components/ui/SearchModal";
 import { PRIMARY_NAV, PRODUCT } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,6 +24,22 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setMenuOpen(false);
+        setSearchOpen((prev) => !prev);
+      } else if (e.key === "Escape" && menuOpen) {
+        e.preventDefault();
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -54,7 +73,7 @@ export function SiteHeader() {
             <span className="text-sm font-semibold tracking-[0.14em] text-[#f5f5f7]">
               SPARK <span className="text-[#ff5a1f]">2.0</span>
             </span>
-            <span className="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-[#6e6e7a] uppercase">
+            <span className="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-[#8c8c99] uppercase">
               {PRODUCT.organization}
             </span>
           </span>
@@ -91,6 +110,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search site (Ctrl+K)"
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 text-xs text-[#a1a1ad] transition-colors hover:border-[#ff5a1f]/45 hover:text-[#f5f5f7]"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <span>Search</span>
+            <kbd className="font-mono text-[10px] text-[#8c8c99]">⌘K</kbd>
+          </button>
           <Link
             href="/releases"
             className="inline-flex items-center gap-1 text-xs font-mono tracking-wider text-[#a1a1ad] uppercase transition-colors hover:text-[#f5f5f7]"
@@ -110,6 +139,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
@@ -158,6 +188,8 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

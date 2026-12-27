@@ -24,7 +24,7 @@ const REPO_DOCS = [
     summary: "Workflows, platform packaging, installation steps, and configuring Android/Apple signing secrets.",
   },
   {
-    title: "Release Matrix (v2.0.0)",
+    title: "Release Matrix (v2.0.1)",
     path: "docs/SPARK-RELEASE-MATRIX.md",
     summary: "Exact byte sizes, SHA-256 hashes, signing status, and CI verification scope for every platform.",
   },
@@ -72,10 +72,10 @@ export default function DocsPage() {
             </p>
             <pre className="mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#07070a] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
               {`Get-FileHash .\\SPARK-Setup-x64.exe -Algorithm SHA256
-# Expected (v2.0.0, commit 362f901):
-# ec2ae976423409842f3472b8ed561801b0a00484fc3bd3b8bffe5f92507600da`}
+# Expected (v2.0.1, commit 4f56d71):
+# a69e45878bb1df9532582d826d9e6eb8e3005ad4598b6e540a5ee97270920dc4`}
             </pre>
-            <p className="mt-3 text-xs text-[#6e6e7a]">
+            <p className="mt-3 text-xs text-[#8c8c99]">
               Binaries are currently unsigned; Windows SmartScreen may prompt
               &ldquo;More info &rarr; Run anyway&rdquo;.
             </p>
@@ -99,7 +99,7 @@ xattr -dr com.apple.quarantine /Applications/SPARK.app
 chmod +x SPARK-Linux-*.AppImage
 ./SPARK-Linux-*.AppImage`}
             </pre>
-            <p className="mt-3 text-xs text-[#6e6e7a]">
+            <p className="mt-3 text-xs text-[#8c8c99]">
               Linux ARM64 builds exclude the optional Remote Desktop runtime (not published for ARM64 in{" "}
               <code className="font-mono">native-runtime.lock.json</code>).
             </p>
@@ -192,7 +192,7 @@ Companion Clients & Self-Hosted Plane
                 <span className="font-mono text-[11px] text-[#ff7a38]">
                   {doc.path}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#6e6e7a] transition-colors group-hover:text-[#ff7a38]" />
+                <ArrowUpRight className="h-4 w-4 text-[#8c8c99] transition-colors group-hover:text-[#ff7a38]" />
               </div>
               <h3 className="mt-2.5 text-base font-medium text-[#f5f5f7]">
                 {doc.title}

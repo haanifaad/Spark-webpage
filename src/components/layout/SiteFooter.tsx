@@ -23,7 +23,7 @@ export function SiteFooter() {
                 <p className="text-sm font-semibold tracking-[0.16em] text-[#f5f5f7]">
                   SPARK <span className="text-[#ff5a1f]">2.0</span>
                 </p>
-                <p className="font-mono text-[11px] text-[#6e6e7a]">
+                <p className="font-mono text-[11px] text-[#8c8c99]">
                   {PRODUCT.tagline}
                 </p>
               </div>
@@ -33,7 +33,7 @@ export function SiteFooter() {
               computer use, visual interaction, tools, workflows, and
               permission-controlled autonomy.
             </p>
-            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#6e6e7a]">
+            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#8c8c99]">
               Developed by {PRODUCT.developer} at {PRODUCT.organization}.
               <br />
               {PRODUCT.upstreamCredit}
@@ -43,7 +43,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             {FOOTER_GROUPS.map((group) => (
               <div key={group.title}>
-                <h3 className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#6e6e7a] uppercase">
+                <h3 className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#8c8c99] uppercase">
                   {group.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -78,7 +78,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#6e6e7a] sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#8c8c99] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {PRODUCT.organization} · {PRODUCT.developer}
           </p>

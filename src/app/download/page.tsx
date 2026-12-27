@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download, ShieldAlert } from "lucide-react";
 import { RouteScaffold } from "@/components/layout/RouteScaffold";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { RecommendedDownload } from "@/components/ui/RecommendedDownload";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
@@ -15,7 +16,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Download",
   description:
-    "Verified SPARK 2.0 (v2.0.0) installers, mobile testing builds, extensions, web bundles, Docker image, and SHA-256 checksums.",
+    "Verified SPARK v2.0.1 installers, mobile testing builds, extensions, web bundles, Docker image, SHA-256 checksums, and previous v2.0.0 release.",
   path: "/download",
 });
 
@@ -31,9 +32,13 @@ export default function DownloadPage() {
     <RouteScaffold
       eyebrow={`Download · ${LATEST_RELEASE.tag}`}
       title="Verified SPARK 2.0 distributions."
-      description={`All ${LATEST_RELEASE.verifiedCount} release assets on ${LATEST_RELEASE.tag} are served directly from GitHub Releases. Latest Windows installers include commit ${LATEST_RELEASE.latestCommit} (Screen Dive + SPARK UI branding).`}
+      description={`All ${LATEST_RELEASE.verifiedCount} release assets on ${LATEST_RELEASE.tag} are served directly from GitHub Releases (commit ${LATEST_RELEASE.latestCommit}). Looking for v2.0.0? See the Previous Releases archive on /releases.`}
       status="available"
     >
+      <Reveal>
+        <RecommendedDownload />
+      </Reveal>
+
       <Reveal>
         <SpotlightCard className="border-[#ff5a1f]/30 bg-[#120d0b]/80">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -69,7 +74,7 @@ export default function DownloadPage() {
               <h2 className="text-xl font-semibold text-[#f5f5f7]">
                 {CATEGORY_LABELS[category]}
               </h2>
-              <span className="font-mono text-xs text-[#6e6e7a]">
+              <span className="font-mono text-xs text-[#8c8c99]">
                 {items.length} artifacts
               </span>
             </div>
@@ -92,7 +97,7 @@ export default function DownloadPage() {
                     <p className="mt-1 text-xs text-[#a1a1ad]">
                       {formatBytes(artifact.sizeBytes)} · {artifact.signingStatus}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-[#6e6e7a]">
+                    <p className="mt-1 font-mono text-[11px] text-[#8c8c99]">
                       {artifact.buildRef}
                     </p>
                     {artifact.notes && (

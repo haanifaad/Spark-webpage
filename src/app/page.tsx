@@ -220,7 +220,7 @@ export default function HomePage() {
                 <p className="mt-1.5 text-sm font-medium text-[#f5f5f7]">
                   {route.label}
                 </p>
-                <p className="mt-1 line-clamp-2 text-xs text-[#6e6e7a]">
+                <p className="mt-1 line-clamp-2 text-xs text-[#8c8c99]">
                   {route.description}
                 </p>
               </Link>

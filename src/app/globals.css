@@ -10,7 +10,7 @@
   /* Typography */
   --text-primary: #f5f5f7;
   --text-secondary: #a1a1ad;
-  --text-muted: #6e6e7a;
+  --text-muted: #8c8c99;
 
   /* Electric orange ignition accents */
   --accent-ignite: #ff5a1f;
@@ -54,7 +54,7 @@
   --color-ignite: var(--accent-ignite);
   --color-ember: var(--accent-ember);
   --color-amber: var(--accent-amber);
-  --font-sans: var(--font-space-grotesk), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -72,6 +72,12 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {

@@ -67,8 +67,9 @@ export default function SecurityPage() {
               </li>
               <li>
                 <strong className="text-[#f5f5f7]">Screen Dive isolation:</strong>{" "}
-                Strictly user-only IPC bridge; never imported by AgentService, MCP
-                registries, routines, workflows, or Team API.
+                User-only IPC bridge and owner/admin-only <code className="font-mono text-xs">screen-dive-v1</code>{" "}
+                Team API remote control for SPARK mobile; never reachable by agents, bots,
+                MCP servers, routines, or automated workflows.
               </li>
             </ul>
           </SpotlightCard>
@@ -83,7 +84,7 @@ export default function SecurityPage() {
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#a1a1ad]">
               <li>
                 <strong className="text-[#f5f5f7]">Windows / macOS / Linux:</strong>{" "}
-                Unsigned/un-notarized in <code className="font-mono text-xs">v2.0.0</code>.
+                Unsigned/un-notarized in <code className="font-mono text-xs">v2.0.1</code> (and previous <code className="font-mono text-xs">v2.0.0</code>).
                 Verify downloads against <code className="font-mono text-xs">SHA256SUMS.txt</code>{" "}
                 and <code className="font-mono text-xs">SHA256SUMS-windows.txt</code>.
               </li>

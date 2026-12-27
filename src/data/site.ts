@@ -13,16 +13,18 @@ export interface NavItem {
 export const PRODUCT = {
   name: "SPARK",
   version: "SPARK 2.0",
-  releaseTag: "v2.0.0",
+  releaseTag: "v2.0.1",
+  previousReleaseTag: "v2.0.0",
   tagline: "The AI that ignites itself.",
   category: "Personal AI Agent Ecosystem",
   developer: "Haani Faad",
   organization: "Zohin-X",
   repositoryUrl: "https://github.com/haanifaad/Spark2.0",
   websiteRepoUrl: "https://github.com/haanifaad/Spark-webpage",
-  releaseUrl: "https://github.com/haanifaad/Spark2.0/releases/tag/v2.0.0",
+  releaseUrl: "https://github.com/haanifaad/Spark2.0/releases/tag/v2.0.1",
+  previousReleaseUrl: "https://github.com/haanifaad/Spark2.0/releases/tag/v2.0.0",
   checksumsUrl:
-    "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.0/SHA256SUMS.txt",
+    "https://github.com/haanifaad/Spark2.0/releases/download/v2.0.1/SHA256SUMS.txt",
   upstreamCredit:
     "Built on the OpenBot open-source foundation (Synthetify Labs sp. z o.o.). Original LICENSE and NOTICE preserved.",
 } as const;
@@ -71,7 +73,7 @@ export const ALL_ROUTES: NavItem[] = [
   {
     label: "Download",
     href: "/download",
-    description: "Verified v2.0.0 builds and SHA-256 checksums.",
+    description: "Verified v2.0.1 builds, SHA-256 checksums, and v2.0.0 archive.",
   },
   {
     label: "Releases",
@@ -109,7 +111,8 @@ export const FOOTER_GROUPS = [
         href: PRODUCT.websiteRepoUrl,
         external: true,
       },
-      { label: "v2.0.0 Release", href: PRODUCT.releaseUrl, external: true },
+      { label: "v2.0.1 Release", href: PRODUCT.releaseUrl, external: true },
+      { label: "v2.0.0 (Previous)", href: PRODUCT.previousReleaseUrl, external: true },
     ],
   },
 ] as const;
@@ -120,7 +123,7 @@ export const STATUS_META: Record<
 > = {
   available: {
     label: "Available",
-    summary: "Implemented and shipped in SPARK 2.0 (v2.0.0).",
+    summary: "Implemented and shipped in SPARK 2.0 (v2.0.1).",
   },
   experimental: {
     label: "Experimental",
@@ -132,6 +135,6 @@ export const STATUS_META: Record<
   },
   planned: {
     label: "Planned",
-    summary: "On the roadmap; not yet implemented in v2.0.0.",
+    summary: "On the roadmap; not yet implemented in v2.0.1.",
   },
 };

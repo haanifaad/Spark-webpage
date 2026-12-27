@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, GitCommit } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, GitCommit, History } from "lucide-react";
 import { RouteScaffold } from "@/components/layout/RouteScaffold";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -6,6 +6,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
   formatBytes,
   LATEST_RELEASE,
+  PREVIOUS_RELEASES,
   VERIFIED_ARTIFACTS,
 } from "@/data/releases";
 import { PRODUCT } from "@/data/site";
@@ -14,16 +15,16 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Releases",
   description:
-    "Verified release notes, commit traceability, checksums, and platform compatibility matrix for SPARK 2.0.",
+    "Verified release notes, commit traceability, checksums, previous release archive (v2.0.0), and platform compatibility matrix for SPARK.",
   path: "/releases",
 });
 
 const HIGHLIGHTS = [
-  "Windows x64 NSIS installer & portable executable rebuilt on commit 362f901 bundling the compiled Screen Dive runtime (vendor/screen-dive/), Settings topTabs grid/drag-region fixes, and SPARK branding across login, notifications, browser PiP, MCP & Moonlight pages.",
-  "Merged standalone Screen Dive companion app & C# native engine (screendive-native.exe) into screen-dive/ with strictly isolated user-only bridge.",
-  "Fixed Windows EPERM atomic SQLite swap issue in src/backend/backup/backup-restore.ts (backup.test.ts 5/5 passing).",
-  "First verified iOS / iPadOS / watchOS Simulator build produced on macos-26 (Xcode 26) with watchOS 26 compiler guard.",
-  "Full multi-platform CI pipeline: macOS (ARM64 & Intel x64), Linux (x64 & ARM64 AppImage), Android & Wear OS (APK & AAB), Chrome Extension, Obsidian Plugin, Web/Landing/Status bundles, and Linux x64 Docker image.",
+  "Windows x64 NSIS installer & portable executable rebuilt on commit 4f56d71 with Screen Dive built & tested from canonical source (16/16 Screen Dive tests passing, including screendive-native.exe, command palette, and shortcuts modal).",
+  "Wired owner/admin-only Screen Dive remote control API (screen-dive-v1) for SPARK mobile and Encrypted Backup Settings UI (Plan 026) for AES-256-GCM .sparkbackup scheduling & manual backups.",
+  "Completed OpenBot → SPARK rebrand across mobile deep links (spark://), watchOS/Wear OS companion apps, Auth API i18n keys, browser extension, Obsidian plugin, status app, and desktop external links.",
+  "Parameterized Windows (Azure Trusted Signing / PFX) and macOS (Developer ID + notarization) CI signing workflows with clean unsigned fallbacks.",
+  "Multi-platform v2.0.1 builds published for Windows x64, macOS ARM64 & Intel x64, Linux x64 & ARM64, Android & Wear OS testing builds, Chrome Extension, Obsidian Plugin, Web/Landing/Status bundles, and Linux x64 Docker image (v2.0.0 preserved as previous release).",
 ];
 
 export default function ReleasesPage() {
@@ -40,7 +41,7 @@ export default function ReleasesPage() {
             <div className="flex items-center gap-2.5">
               <GitCommit className="h-4 w-4 text-[#ff7a38]" />
               <span className="font-mono text-xs text-[#f5f5f7]">
-                {LATEST_RELEASE.tag} · latest Windows commit {LATEST_RELEASE.latestCommit}
+                {LATEST_RELEASE.tag} (Latest) · commit {LATEST_RELEASE.latestCommit}
               </span>
             </div>
             <a
@@ -70,7 +71,7 @@ export default function ReleasesPage() {
         </h2>
         <div className="mt-4 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0d0d12]/80">
           <table className="w-full min-w-[760px] text-left text-xs">
-            <thead className="border-b border-white/[0.08] font-mono text-[11px] text-[#6e6e7a] uppercase">
+            <thead className="border-b border-white/[0.08] font-mono text-[11px] text-[#8c8c99] uppercase">
               <tr>
                 <th className="px-4 py-3">Platform</th>
                 <th className="px-4 py-3">Artifact</th>
@@ -84,7 +85,7 @@ export default function ReleasesPage() {
                 <tr key={item.id} className="hover:bg-white/[0.02]">
                   <td className="px-4 py-3 text-[#f5f5f7]">
                     {item.platform}{" "}
-                    <span className="font-mono text-[#6e6e7a]">
+                    <span className="font-mono text-[#8c8c99]">
                       ({item.architecture})
                     </span>
                   </td>
@@ -101,7 +102,7 @@ export default function ReleasesPage() {
                   <td className="px-4 py-3 font-mono text-[#a1a1ad]">
                     {formatBytes(item.sizeBytes)}
                   </td>
-                  <td className="px-4 py-3 font-mono text-[#6e6e7a]">
+                  <td className="px-4 py-3 font-mono text-[#8c8c99]">
                     {item.buildRef}
                   </td>
                   <td className="px-4 py-3">
@@ -111,6 +112,65 @@ export default function ReleasesPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </Reveal>
+
+      <Reveal>
+        <div className="flex items-center gap-2.5">
+          <History className="h-5 w-5 text-[#ff7a38]" />
+          <h2 className="text-xl font-semibold text-[#f5f5f7]">
+            Previous Releases
+          </h2>
+        </div>
+        <div className="mt-4 space-y-4">
+          {PREVIOUS_RELEASES.map((prev) => (
+            <SpotlightCard key={prev.tag}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-[#a1a1ad] uppercase">
+                    Previous release
+                  </span>
+                  <h3 className="mt-2 text-lg font-semibold text-[#f5f5f7]">
+                    {prev.tag} — {prev.title}
+                  </h3>
+                  <p className="mt-0.5 font-mono text-xs text-[#8c8c99]">
+                    commit {prev.latestCommit} · {prev.assetCount} archived assets
+                  </p>
+                </div>
+                <a
+                  href={prev.releaseUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ff7a38] hover:underline"
+                >
+                  Open {prev.tag} on GitHub
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <ul className="mt-4 space-y-2 text-sm text-[#a1a1ad]">
+                {prev.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff7a38]/70" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-white/[0.06] pt-4">
+                {prev.artifacts.map((art) => (
+                  <a
+                    key={art.fileName}
+                    href={art.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-[#d4d4dc] transition-colors hover:border-[#ff5a1f]/50 hover:text-[#f5f5f7]"
+                  >
+                    {art.fileName} ({formatBytes(art.sizeBytes)})
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                ))}
+              </div>
+            </SpotlightCard>
+          ))}
         </div>
       </Reveal>
     </RouteScaffold>
