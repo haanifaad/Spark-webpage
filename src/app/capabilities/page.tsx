@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { RouteScaffold } from "@/components/layout/RouteScaffold";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { CapabilityPlayground } from "@/components/ui/CapabilityPlayground";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { CAPABILITY_DOMAINS } from "@/data/capabilities";
@@ -54,6 +55,10 @@ export default function CapabilitiesPage() {
             </SpotlightCard>
           ))}
         </div>
+      </Reveal>
+
+      <Reveal>
+        <CapabilityPlayground />
       </Reveal>
 
       <Reveal>

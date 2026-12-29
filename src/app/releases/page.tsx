@@ -15,16 +15,16 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Releases",
   description:
-    "Verified release notes, commit traceability, checksums, previous release archive (v2.0.0), and platform compatibility matrix for SPARK.",
+    "Verified release notes, commit traceability, checksums, previous release archive (v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
   path: "/releases",
 });
 
 const HIGHLIGHTS = [
-  "Windows x64 NSIS installer & portable executable rebuilt on commit 4f56d71 with Screen Dive built & tested from canonical source (16/16 Screen Dive tests passing, including screendive-native.exe, command palette, and shortcuts modal).",
-  "Wired owner/admin-only Screen Dive remote control API (screen-dive-v1) for SPARK mobile and Encrypted Backup Settings UI (Plan 026) for AES-256-GCM .sparkbackup scheduling & manual backups.",
-  "Completed OpenBot → SPARK rebrand across mobile deep links (spark://), watchOS/Wear OS companion apps, Auth API i18n keys, browser extension, Obsidian plugin, status app, and desktop external links.",
-  "Parameterized Windows (Azure Trusted Signing / PFX) and macOS (Developer ID + notarization) CI signing workflows with clean unsigned fallbacks.",
-  "Multi-platform v2.0.1 builds published for Windows x64, macOS ARM64 & Intel x64, Linux x64 & ARM64, Android & Wear OS testing builds, Chrome Extension, Obsidian Plugin, Web/Landing/Status bundles, and Linux x64 Docker image (v2.0.0 preserved as previous release).",
+  "Smart Inbox, Workspace Turn Diff, Guardrails Audit, Local FTS5 Knowledge, and CRM Kanban wired across SPARK backend engines and desktop/mobile UI.",
+  "Added SPARK Features integration and Screen Dive PII/secret auto-redaction pipeline for privacy-safe visual workflows.",
+  "Windows x64 NSIS installer & portable executable rebuilt on commit cacf374 (run 52524119439) with Screen Dive Electron postinstall and isolated DatabaseSync scopes for reliable atomic SQLite restore.",
+  "All 8 platform builds succeeded on commit cca2f4d (run 52432919855): macOS ARM64 & Intel x64, Linux x64 & ARM64 AppImage, Android & Wear OS testing builds, iOS/iPadOS/watchOS Simulator bundle, Chrome Extension, Obsidian Plugin, Web/Landing/Status bundles, and Docker image.",
+  "Previous releases v2.0.1 (4f56d71) and v2.0.0 (362f901) remain preserved in the Previous Releases archive below.",
 ];
 
 export default function ReleasesPage() {

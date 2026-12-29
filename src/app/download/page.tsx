@@ -1,6 +1,7 @@
 import { ArrowUpRight, Download, ShieldAlert } from "lucide-react";
 import { RouteScaffold } from "@/components/layout/RouteScaffold";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { ChecksumVerifier } from "@/components/ui/ChecksumVerifier";
 import { RecommendedDownload } from "@/components/ui/RecommendedDownload";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -16,7 +17,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Download",
   description:
-    "Verified SPARK v2.0.1 installers, mobile testing builds, extensions, web bundles, Docker image, SHA-256 checksums, and previous v2.0.0 release.",
+    "Verified SPARK v2.0.2 installers, mobile testing builds, extensions, web bundles, Docker image, SHA-256 checksums, and previous v2.0.1 / v2.0.0 releases.",
   path: "/download",
 });
 
@@ -32,11 +33,15 @@ export default function DownloadPage() {
     <RouteScaffold
       eyebrow={`Download · ${LATEST_RELEASE.tag}`}
       title="Verified SPARK 2.0 distributions."
-      description={`All ${LATEST_RELEASE.verifiedCount} release assets on ${LATEST_RELEASE.tag} are served directly from GitHub Releases (commit ${LATEST_RELEASE.latestCommit}). Looking for v2.0.0? See the Previous Releases archive on /releases.`}
+      description={`All ${LATEST_RELEASE.verifiedCount} release assets on ${LATEST_RELEASE.tag} are served directly from GitHub Releases (commit ${LATEST_RELEASE.latestCommit}). Looking for v2.0.1 or v2.0.0? See the Previous Releases archive on /releases.`}
       status="available"
     >
       <Reveal>
         <RecommendedDownload />
+      </Reveal>
+
+      <Reveal>
+        <ChecksumVerifier />
       </Reveal>
 
       <Reveal>

@@ -75,6 +75,12 @@ test("all Webpage routes, metadata endpoints, and brand assets serve cleanly", a
     const html = await res.text();
     assert.match(html, /<title>.*SPARK.*<\/title>/i, `Missing SPARK title on ${route}`);
     assert.doesNotMatch(html, /__next_error__|NEXT_HTTP_ERROR_FALLBACK/, `Error boundary rendered on ${route}`);
+    if (route === "/capabilities") {
+      assert.match(html, /Interactive Capability Playground/, "Missing CapabilityPlayground on /capabilities");
+    }
+    if (route === "/download") {
+      assert.match(html, /In-Browser SHA-256 Verifier/, "Missing ChecksumVerifier on /download");
+    }
   }
 
   const robotsRes = await fetch(`${baseUrl}/robots.txt`);
