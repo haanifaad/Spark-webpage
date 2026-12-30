@@ -15,16 +15,16 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Releases",
   description:
-    "Verified release notes, commit traceability, checksums, previous release archive (v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
+    "Verified release notes, commit traceability, checksums, previous release archive (v2.0.2, v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
   path: "/releases",
 });
 
 const HIGHLIGHTS = [
-  "Smart Inbox, Workspace Turn Diff, Guardrails Audit, Local FTS5 Knowledge, and CRM Kanban wired across SPARK backend engines and desktop/mobile UI.",
-  "Added SPARK Features integration and Screen Dive PII/secret auto-redaction pipeline for privacy-safe visual workflows.",
-  "Windows x64 NSIS installer & portable executable rebuilt on commit cacf374 (run 52524119439) with Screen Dive Electron postinstall and isolated DatabaseSync scopes for reliable atomic SQLite restore.",
-  "All 8 platform builds succeeded on commit cca2f4d (run 52432919855): macOS ARM64 & Intel x64, Linux x64 & ARM64 AppImage, Android & Wear OS testing builds, iOS/iPadOS/watchOS Simulator bundle, Chrome Extension, Obsidian Plugin, Web/Landing/Status bundles, and Docker image.",
-  "Previous releases v2.0.1 (4f56d71) and v2.0.0 (362f901) remain preserved in the Previous Releases archive below.",
+  "Added Boss Bot project orchestration (0096-boss-bot.ts) with a rule-based objective planner, non-overridable safety matrix, task state machine, independent verification gates, supervision alerts, pause/resume controls, and opt-in redacted cross-project lessons.",
+  "Added Projects Core & Intelligence (0094, 0095), OpenMausBot SQLite runtime persistence (0093), and Screen Dive security hardening (safeUrl.ts, secretCodec.ts, modelConfig.ts; 22/22 Screen Dive tests passing).",
+  "Fixed Boss Bot double-resolution approval bug (AND status = 'pending' + error propagation), folder access check (f.found + read-write), UI try/catch handlers, and rebuilt preload bundle (1296 methods exposed).",
+  "Added bundled in-app What's New notes for 2.1.0 across English and all 16 translated locales, plus updated CHANGELOG.md.",
+  "Windows x64 (run 52770515508) and multi-platform builds (run 52770515542, commit ab9ba31) published with combined SHA256SUMS.txt (27 assets). iOS Simulator carried forward from v2.0.2; v2.0.2, v2.0.1, and v2.0.0 preserved below.",
 ];
 
 export default function ReleasesPage() {

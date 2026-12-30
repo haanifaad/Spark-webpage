@@ -6,8 +6,7 @@ Developed by **Haani Faad** at **Zohin-X**.
 This repository contains the official Next.js product website for the SPARK 2.0 personal AI agent ecosystem.
 
 ## Status
-**Task 01: Architecture and Foundation** — complete.  
-All 10 required routes, the near-black + electric orange design system, Framer Motion animation primitives, interactive Three.js `IgnitionField`, shared header/footer navigation, SEO metadata (`robots.ts`, `sitemap.ts`), and verified `v2.0.0` release data layer are in place.
+All 10 required routes, the near-black + electric orange design system (`Inter` + `JetBrains Mono` with `tabular-nums` and WCAG AA muted text contrast `#8c8c99`), Framer Motion animation primitives (cursor-following `MagneticButton` and 3D-tilt `SpotlightCard` with `prefers-reduced-motion` guards), interactive Three.js `IgnitionField`, shared header/footer navigation with `Cmd/Ctrl+K` instant site search (`SearchModal`) and `Escape` dismissal, OS-aware recommended download card (`RecommendedDownload`) on `/download`, SEO metadata (`robots.ts`, `sitemap.ts`), release data layer, custom static linter (`scripts/lint.mjs`), and live HTTP smoke test suite (`tests/smoke.test.mjs`) are in place.
 
 ## Stack
 - Next.js 15 (App Router) + TypeScript
@@ -27,8 +26,10 @@ bun run dev
 
 ## Verification
 ```bash
-bun run typecheck
-bun run build
+bun run lint       # runs scripts/lint.mjs (route links, assets, target="_blank", unsafe patterns)
+bun run typecheck  # tsc --noEmit
+bun run build      # Next.js production build
+bun run test       # node --test tests/*.test.mjs (HTTP 200, titles, robots, sitemap, brand assets)
 ```
 
 ## Upstream Attribution
