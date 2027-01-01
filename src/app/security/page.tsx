@@ -84,13 +84,13 @@ export default function SecurityPage() {
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#a1a1ad]">
               <li>
                 <strong className="text-[#f5f5f7]">Windows / macOS / Linux:</strong>{" "}
-                Unsigned/un-notarized in <code className="font-mono text-xs">v2.1.0</code> (and previous <code className="font-mono text-xs">v2.0.2</code> / <code className="font-mono text-xs">v2.0.1</code> / <code className="font-mono text-xs">v2.0.0</code>).
+                Unsigned/un-notarized in <code className="font-mono text-xs">v2.1.1</code> (and previous <code className="font-mono text-xs">v2.1.0</code> / <code className="font-mono text-xs">v2.0.2</code> / <code className="font-mono text-xs">v2.0.1</code> / <code className="font-mono text-xs">v2.0.0</code>).
                 Verify downloads against <code className="font-mono text-xs">SHA256SUMS.txt</code>{" "}
                 and <code className="font-mono text-xs">SHA256SUMS-windows.txt</code>.
               </li>
               <li>
                 <strong className="text-[#f5f5f7]">Android & Wear OS:</strong>{" "}
-                Testing builds only until Zohin-X production keystore secrets are configured.
+                No v2.1.1 builds are available. Earlier releases contain testing builds only until production keystore secrets are configured.
               </li>
               <li>
                 <strong className="text-[#f5f5f7]">iOS / iPadOS / watchOS:</strong>{" "}

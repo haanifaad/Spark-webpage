@@ -24,7 +24,7 @@ const REPO_DOCS = [
     summary: "Workflows, platform packaging, installation steps, and configuring Android/Apple signing secrets.",
   },
   {
-    title: "Release Matrix (v2.1.0)",
+    title: "Release Matrix (v2.1.1)",
     path: "docs/SPARK-RELEASE-MATRIX.md",
     summary: "Exact byte sizes, SHA-256 hashes, signing status, and CI verification scope for every platform.",
   },
@@ -72,8 +72,8 @@ export default function DocsPage() {
             </p>
             <pre className="mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#07070a] p-4 font-mono text-xs leading-relaxed text-[#f5f5f7]">
               {`Get-FileHash .\\SPARK-Setup-x64.exe -Algorithm SHA256
-# Expected (v2.1.0, commit ab9ba31):
-# 3c97cb852e53830d607c38bd8d1ba5ee4ff1b4ca26d5ebd18fa548e3f16f018c`}
+# Expected (v2.1.1, commit 3b7de28):
+# 22d20cedca9fe9ee40a05bf16fb2e66878ed5a9654b5f2feeb73d894f8bd09f9`}
             </pre>
             <p className="mt-3 text-xs text-[#8c8c99]">
               Binaries are currently unsigned; Windows SmartScreen may prompt

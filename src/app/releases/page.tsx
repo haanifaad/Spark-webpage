@@ -15,16 +15,16 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Releases",
   description:
-    "Verified release notes, commit traceability, checksums, previous release archive (v2.0.2, v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
+    "Verified release notes, commit traceability, checksums, previous release archive (v2.1.0, v2.0.2, v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
   path: "/releases",
 });
 
 const HIGHLIGHTS = [
-  "Added Boss Bot project orchestration (0096-boss-bot.ts) with a rule-based objective planner, non-overridable safety matrix, task state machine, independent verification gates, supervision alerts, pause/resume controls, and opt-in redacted cross-project lessons.",
-  "Added Projects Core & Intelligence (0094, 0095), OpenMausBot SQLite runtime persistence (0093), and Screen Dive security hardening (safeUrl.ts, secretCodec.ts, modelConfig.ts; 22/22 Screen Dive tests passing).",
-  "Fixed Boss Bot double-resolution approval bug (AND status = 'pending' + error propagation), folder access check (f.found + read-write), UI try/catch handlers, and rebuilt preload bundle (1296 methods exposed).",
-  "Added bundled in-app What's New notes for 2.1.0 across English and all 16 translated locales, plus updated CHANGELOG.md.",
-  "Windows x64 (run 52770515508) and multi-platform builds (run 52770515542, commit ab9ba31) published with combined SHA256SUMS.txt (27 assets). iOS Simulator carried forward from v2.0.2; v2.0.2, v2.0.1, and v2.0.0 preserved below.",
+  "Persistent Boss Bot chat supports creating bots and channels and delegating tasks.",
+  "Connected SPARK hosts support role-based Projects access.",
+  "Backup and integration secret handling uses asynchronous secure storage.",
+  "Android and Wear OS builds are unavailable for v2.1.1. Previous builds remain in the release archive.",
+  "Commit 3b7de28 · Windows run 53068067477 · Platforms run 53068067528. Earlier releases remain in the archive.",
 ];
 
 export default function ReleasesPage() {
