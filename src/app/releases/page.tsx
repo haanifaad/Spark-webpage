@@ -15,16 +15,16 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Releases",
   description:
-    "Verified release notes, commit traceability, checksums, previous release archive (v2.1.0, v2.0.2, v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
+    "Verified release notes, commit traceability, checksums, previous release archive (v2.1.1, v2.1.0, v2.0.2, v2.0.1, v2.0.0), and platform compatibility matrix for SPARK.",
   path: "/releases",
 });
 
 const HIGHLIGHTS = [
-  "Persistent Boss Bot chat supports creating bots and channels and delegating tasks.",
-  "Connected SPARK hosts support role-based Projects access.",
-  "Backup and integration secret handling uses asynchronous secure storage.",
-  "Android and Wear OS builds are unavailable for v2.1.1. Previous builds remain in the release archive.",
-  "Commit 3b7de28 · Windows run 53068067477 · Platforms run 53068067528. Earlier releases remain in the archive.",
+  "SPARK 2.1 Legacy connects Boss Bot to SPARK's live AgentService LLM bridge (boss-bot-llm.ts) with dynamic task planning, orchestration chat, and explicit provenance traces (llm vs heuristic-fallback).",
+  "Implemented real safe approval executors for delete_project_file (Secret Firewall + symlink realpath + boundary checks), change_project_permissions, and merge_worktree (git merge --no-ff with clean conflict abort).",
+  "Expanded remote Projects & Boss Bot parity from 13 to 50 role-gated routes, added SQLite migrations 0098–0100, and hardened Screen Dive vision protection and secret-redacted diagnostics.",
+  "Updated CHANGELOG.md and bundled in-app What's New notes for 2.1.2 across English and all 16 translated locales.",
+  "Commit 169c4e2 · Windows run 53279635539 · Platforms run 53279635515 (including fresh iOS Simulator). Android & Wear OS testing links point to v2.1.0; v2.1.1–v2.0.0 preserved below.",
 ];
 
 export default function ReleasesPage() {

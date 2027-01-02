@@ -194,7 +194,7 @@ export function ChecksumVerifier() {
               Drop a downloaded installer or click to choose
             </span>
             <span className="mt-1 font-mono text-[11px] text-[#8c8c99]">
-              Matches against all {VERIFIED_ARTIFACTS.length} verified v2.1.1 SHA-256 digests
+              Matches against all {VERIFIED_ARTIFACTS.length} verified v2.1.2 SHA-256 digests
             </span>
             <input
               type="file"
@@ -214,7 +214,7 @@ export function ChecksumVerifier() {
               type="text"
               value={pastedHash}
               onChange={(e) => verifyPastedDigest(e.target.value)}
-              placeholder="Paste 64-char hex digest (e.g. 22d20cedca9fe9ee...)"
+              placeholder="Paste 64-char hex digest (e.g. eb50d2e5b78787d8...)"
               className="mt-1.5 w-full rounded-lg border border-white/12 bg-[#07070a] px-3 py-2 font-mono text-xs text-[#f5f5f7] placeholder:text-[#666674] focus:border-[#ff5a1f] focus:outline-none"
             />
           </div>
@@ -228,7 +228,7 @@ export function ChecksumVerifier() {
 
             {state.kind === "idle" && (
               <p className="mt-2 text-xs leading-relaxed text-[#a1a1ad]">
-                Select a file or paste a digest to verify integrity against the v2.1.1 release manifest.
+                Select a file or paste a digest to verify integrity against the v2.1.2 release manifest.
               </p>
             )}
 
@@ -266,7 +266,7 @@ export function ChecksumVerifier() {
                   ) : (
                     <>
                       <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
-                      <span>No matching v2.1.1 release artifact found for this digest.</span>
+                      <span>No matching v2.1.2 release artifact found for this digest.</span>
                     </>
                   )}
                 </div>

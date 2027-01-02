@@ -17,7 +17,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Download",
   description:
-    "Verified SPARK v2.1.1 desktop installers, iOS Simulator, extensions, web bundles, Docker image, SHA-256 checksums, and previous releases.",
+    "Verified SPARK 2.1 Legacy (v2.1.2) desktop installers, iOS Simulator, extensions, web bundles, Docker image, SHA-256 checksums, and previous releases.",
   path: "/download",
 });
 
@@ -33,7 +33,7 @@ export default function DownloadPage() {
     <RouteScaffold
       eyebrow={`Download · ${LATEST_RELEASE.tag}`}
       title="Verified SPARK 2.0 distributions."
-      description={`All ${LATEST_RELEASE.verifiedCount} release assets on ${LATEST_RELEASE.tag} are served directly from GitHub Releases (commit ${LATEST_RELEASE.latestCommit}). Looking for v2.1.0, v2.0.2, v2.0.1, or v2.0.0? See the Previous Releases archive on /releases.`}
+      description={`All ${LATEST_RELEASE.verifiedCount} release assets on ${LATEST_RELEASE.tag} are served directly from GitHub Releases (commit ${LATEST_RELEASE.latestCommit}). Looking for v2.1.1, v2.1.0, v2.0.2, v2.0.1, or v2.0.0? See the Previous Releases archive on /releases.`}
       status="available"
     >
       <Reveal>
@@ -51,7 +51,7 @@ export default function DownloadPage() {
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#ff7a38]" />
               <div className="text-sm text-[#d4d4dc]">
                 <strong className="text-[#f5f5f7]">Signing notice:</strong>{" "}
-                Desktop installers are currently unsigned/un-notarized. Android and Wear OS builds are unavailable for v2.1.1. iOS is an unsigned
+                Desktop installers are currently unsigned/un-notarized. Android and Wear OS builds timed out on v2.1.2 and link to the latest verified v2.1.0 testing builds. iOS is an unsigned
                 Simulator bundle (requires Apple Developer certificates for a
                 signed <code className="font-mono">.ipa</code>).
               </div>
